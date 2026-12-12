@@ -38,7 +38,7 @@ try:
  assert len(region_chart)==1 and abs(region_chart[0]-west_total)<0.01
  assert len(product_chart)==10 and abs(sum(product_chart)-sum(prod_actual.values()))<0.01
  dbcheck.close(); print('category and top-10 pivot values match SQL West slice; region total',west_total)
- wb.Close(SaveChanges=False)
+ sc.ClearManualFilter(); ex.Calculation=-4105; wb.Save(); wb.Close(SaveChanges=True)
 finally: ex.Quit()
 # Spot-check five randomly selected source rows against normalized DB records.
 random.seed(17); rows=list(csv.DictReader(open('raw/orders_raw.csv',encoding='utf-8-sig'))); chosen=random.sample(rows,5); db=sqlite3.connect('northwind.db')
